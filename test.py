@@ -1,11 +1,14 @@
 
-claim_id = "claim1"
-member_id = "M0012" #fake insurance number
-billed_cents = 15_000 #in cent (~$150)
+def make_claim(claim_id, member_id, procedure_code, billed_cents):
+      return {"id" : claim_id, "member_id" : member_id, "procedure_code" : procedure_code, 
+             "billed_cents" : billed_cents, "status" : "submitted"}
 
-if billed_cents >= 500_000:  
-    status = "pending_review" #a large bill goes to a person
-else:
-        status = "approved"
+def decide(claim):
+    if claim["billed_cents"] >= 500_000:
+          return "pending review"
+    else: 
+          return "approved"
 
-print(f"{claim_id} for {member_id}: ${billed_cents / 100:.2f} is {status}")    
+claim = make_claim ("claim1", "M0012", "45", 15_000) #claim_id, member_id, procedure_no, amount
+claim["status"] = decide(claim)
+print(f"{claim}")
