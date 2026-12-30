@@ -9,6 +9,11 @@ def decide(claim):
     else: 
           return "approved"
 
-claim = make_claim ("claim1", "M0012", "45", 15_000) #claim_id, member_id, procedure_no, amount
-claim["status"] = decide(claim)
-print(f"{claim}")
+claims = [make_claim("c1", "M0013", "99213", 15_000), # an ordinary visit
+    make_claim("c2", "M0001", "55555", 15_000), # something the plan doesn'tcover
+    make_claim("c3", "M0002", "99213", 15_000), # not a member
+    make_claim("c4", "M0004", "99213", 15_000)] # we can't find out
+
+for claim in claims: 
+      claim["status"] = decide(claim)
+      print(f"{claim["id"]}, {claim["member_id"]}, {claim["status"]}")
