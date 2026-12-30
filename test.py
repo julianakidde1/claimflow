@@ -11,9 +11,19 @@ def check_member(member_id):
     if member_id in MEMBERS:
         return "active"
     return "not a member"
+    
+#--pricing ---
+PRICES = {
+    "99999" : 12_000, #an office visit
+    "55555" : 8_500, #physical therapy
+    "33333" : 1_800_000  #a new knee
+}
 
-print(MEMBERS["M0001"])
-print(MEMBERS["M0001"]["deductible left"])
+def find_price(claim):
+    procedure_code = claim["procedure_code"]
+    if procedure_code not in PRICES:
+        return NONE
+    return min(claim["billed_cents"], PRICES["code"]) #the clinic sometimes bills higher
 
 
 #--- claim ----
@@ -22,11 +32,16 @@ def make_claim(claim_id, member_id, procedure_code, billed_cents):
              "billed_cents" : billed_cents, "status" : "submitted"}
 
 def decide(claim):
-    answer = check_member(claim["member_id"])
-    if answer == "unknown":
+    member_status = check_member(claim["member_id"])
+    if member_status == "unknown":
          return "pending review"
-    if answer == "not a member":
+    if member_status == "not a member":
          return "denied"
+    
+    allowed_price = find_price(claim)
+    if allowed_price == None: 
+        return "denied"
+    
     if claim["billed_cents"] >= 500_000:
           return "pending review"
     else: 
